@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Los sonidos de Fermín</title>
+<meta name="claude:search" content="Página de sonidos de las letras del abecedario para niños, del libro Fermín y los cuentos de las letras. Cada letra es un botón grande en letra ligada: al tocarlo se oye su sonido y una palabra de ejemplo. Vocales en azul y consonantes en rojo, sobre un fondo crema suave.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+ES:wght@400&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbf5ea;--ink:#2a2420;--red:#C8102E;--blue:#1F5FBF;--card:#fffdf8;--line:#ecdfca}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{text-align:center;padding:28px 16px 8px}
+h1{font-family:'Playwrite ES',cursive;font-weight:400;font-size:clamp(28px,6vw,46px);line-height:1.2;margin:0 0 6px}
+header p{margin:0;font-size:17px;color:#6b5e52}
+</style>
+<header>
+<h1>Los sonidos de Fermín</h1>
+<p>Toca una letra y escucha cómo suena. Repasa con el dedo: empieza en el punto verde y sigue las flechas.</p>
+</header>
+<style>
+main{max-width:1000px;margin:0 auto;padding:16px 16px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+button{font:inherit;cursor:pointer;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:10px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .12s,border-color .12s;min-height:200px;color:var(--ink);justify-content:space-between}
+button:hover{transform:translateY(-2px)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.on{border-color:currentColor;transform:scale(1.06)}
+.l{width:100%;height:auto;display:block;aspect-ratio:380/510}
+.w{font-size:16px;font-weight:800;color:#7a6c60}
+.v .l{color:var(--blue)}.c .l{color:var(--red)}
+.v.on{color:var(--blue)}.c.on{color:var(--red)}
+footer{text-align:center;color:#8a7c70;font-size:14px;padding:0 16px 32px}
+</style>
+<main id="g"></main>
+<footer>Del libro «Fermín y los cuentos de las letras».</footer>
+<script>
+{
+const L=[['a','abeja'],['b','beso'],['c','casa · cena'],['ch','charco'],['d','dragón'],['e','espejo'],['f','fuego'],['g','gallina'],['h','huevo'],['i','idea'],['j','jirafa'],['k','kárate'],['l','luna'],['ll','llama'],['m','miel'],['n','nariz'],['ñ','piña'],['o','oso'],['p','palomitas'],['q','queso'],['r','ratón'],['s','sapo'],['t','té'],['u','uva'],['v','vela'],['w','wifi'],['x','taxi'],['y','yoga'],['z','zorro']];
+const g=document.getElementById('g');
+g.innerHTML=L.map(([l,w])=>`<button class="${'aeiou'.includes(l)?'v':'c'}" data-f="${l==='ñ'?'enie':l}" aria-label="Letra ${l}"><img class="l" src="trazos/${l==='ñ'?'enie':l}.png" alt="${l}"><span class="w">${w}</span></button>`).join('');
+let cur=null,btn=null;
+g.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  if(cur){cur.pause();btn&&btn.classList.remove('on')}
+  cur=new Audio('sonidos/'+b.dataset.f+'.mp3'); btn=b; b.classList.add('on');
+  cur.onended=()=>b.classList.remove('on');
+  cur.play().catch(()=>b.classList.remove('on'));
+});
+}
+</script>
+</body>
+</html>
